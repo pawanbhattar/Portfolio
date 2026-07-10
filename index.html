@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pawan Bhattarai | YouTuber, Podcaster & Developer</title>
+    <title>Pawan Bhattarai | Portfolio</title>
     
-    <!-- Google Fonts -->
+    <!-- Clean Minimalist Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Font Awesome for Icons -->
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Schema.org JSON-LD Structured Data -->
+    <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -37,501 +37,362 @@
     </script>
 
     <style>
-        /* Modern CSS Reset & Core Styling */
+        /* Minimalist Vercel/Geist Theme Reset */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            scroll-behavior: smooth;
         }
 
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: rgba(22, 28, 45, 0.7);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --accent: #ff7e5f;
-            --accent-gradient: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+            --bg: #000000;
+            --surface: #0a0a0a;
+            --border: #222222;
+            --border-hover: #444444;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --accent: #ffffff;
+            --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Geist Mono', monospace;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            padding: 2rem 1rem;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 1100px;
+        .layout-wrapper {
+            max-width: 900px;
             margin: 0 auto;
-            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 4rem;
         }
 
-        /* NAVBAR */
-        nav {
+        /* LEFT SIDEBAR (Sticky Info) */
+        aside {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(11, 15, 25, 0.8);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--card-border);
-            z-index: 1000;
+            width: 280px;
+            height: calc(100vh - 4rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        nav .container {
+        .profile-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-card h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-card .title-sub {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* Nav links mimicking minimalist architecture portfolios */
+        .side-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .side-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-family: var(--font-mono);
+            transition: color 0.2s;
+        }
+
+        .side-nav a:hover {
+            color: var(--text-primary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            border: 1px solid var(--border);
+            padding: 0.35rem 0.6rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--text-primary);
+            border-color: var(--border-hover);
+            background: var(--surface);
+        }
+
+        /* MAIN CONTENT AREA */
+        main {
+            grid-column: 2;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        section h2 {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        /* CONTENT SUB-GRIDS */
+        .grid-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card-row {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .card-row:hover {
+            border-color: var(--border-hover);
+            background: #0f0f0f;
+        }
+
+        .card-header-meta {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            height: 70px;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
         }
 
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav ul a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        nav ul a:hover {
-            color: var(--text-main);
-        }
-
-        /* HERO SECTION */
-        #hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding-top: 80px;
-            position: relative;
-        }
-
-        #hero::before {
-            content: '';
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            background: #ff7e5f;
-            filter: blur(150px);
-            opacity: 0.15;
-            top: 20%;
-            left: 20%;
-            z-index: -1;
-        }
-
-        .hero-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid rgba(255, 255, 255, 0.1);
-            margin-bottom: 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        #hero h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 1rem;
-        }
-
-        #hero p {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            margin-bottom: 2.5rem;
-            font-weight: 300;
-            letter-spacing: 1px;
-        }
-
-        /* BUTTONS */
-        .btn {
-            display: inline-block;
-            background: var(--accent-gradient);
-            color: #fff;
-            padding: 0.8rem 2rem;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3);
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 126, 95, 0.5);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--card-border);
-            box-shadow: none;
-            color: var(--text-main);
-            margin-top: 1rem;
-        }
-        
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: none;
-        }
-
-        /* SECTION UTILITIES */
-        .section-card {
-            padding: 6rem 0;
-        }
-
-        .section-card h2 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 3rem;
-            text-align: center;
-            position: relative;
-        }
-
-        /* SKILLS */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            list-style: none;
-        }
-
-        .skills-grid li {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 1.25rem 1.5rem;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
+        .card-row h3 {
             font-size: 1rem;
-            transition: border-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .skills-grid li:hover {
-            border-color: rgba(255, 126, 95, 0.4);
-            transform: translateY(-3px);
-        }
-
-        .skills-grid li i {
-            color: #ff7e5f;
-            font-size: 1.1rem;
-        }
-
-        /* PROJECTS & PODCAST GRID */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-item {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .project-item:hover {
-            transform: translateY(-5px);
-            border-color: rgba(255, 126, 95, 0.3);
-        }
-
-        .project-img-wrapper {
-            width: 100%;
-            height: 200px;
-            background: #111827;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            border-bottom: 1px solid var(--card-border);
-        }
-
-        .project-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .project-item:hover img {
-            transform: scale(1.05);
-        }
-
-        .project-content {
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .project-item h3 {
-            font-size: 1.4rem;
-            margin-bottom: 0.75rem;
-            font-weight: 600;
-        }
-
-        .project-item p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            flex-grow: 1;
-        }
-
-        /* CONTACT SECTION */
-        .contact-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 4rem;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 3rem;
-            border-radius: 24px;
-        }
-
-        .contact-info-side h3 {
-            font-size: 1.6rem;
-            margin-bottom: 1rem;
-        }
-
-        .contact-info-side p {
-            color: var(--text-muted);
-            margin-bottom: 2rem;
-        }
-
-        .contact-info {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-        }
-
-        .contact-info a {
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            color: var(--text-main);
-            text-decoration: none;
             font-weight: 500;
-            transition: color 0.3s ease;
         }
 
-        .contact-info a:hover {
-            color: var(--accent);
+        .card-row .meta-tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
         }
 
-        .contact-info i {
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--card-border);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            color: var(--accent);
+        .card-row p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
         }
 
-        /* FORM */
+        /* SKILLS MONO LIST */
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .skill-badge {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            color: var(--text-primary);
+        }
+
+        /* MINIMALIST CONTACT FORM */
         form {
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
+            gap: 0.75rem;
         }
 
         input, textarea {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.75rem;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
             width: 100%;
-            background: rgba(11, 15, 25, 0.6);
-            border: 1px solid var(--card-border);
-            padding: 1rem;
-            border-radius: 8px;
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 0.95rem;
-            transition: border-color 0.3s ease;
         }
 
         input:focus, textarea:focus {
             outline: none;
-            border-color: var(--accent);
+            border-color: var(--border-hover);
         }
 
-        form button {
+        button.submit-btn {
+            background: var(--text-primary);
+            color: var(--bg);
+            border: none;
+            padding: 0.7rem 1.2rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
             align-self: flex-start;
+            transition: opacity 0.2s;
         }
 
-        /* FOOTER */
-        footer {
-            text-align: center;
-            padding: 3rem 0;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--card-border);
-            margin-top: 4rem;
+        button.submit-btn:hover {
+            opacity: 0.9;
         }
 
-        /* RESPONSIVE DESIGN */
+        /* RESPONSIVE STRUCTURE */
         @media (max-width: 768px) {
-            #hero h1 { font-size: 2.5rem; }
-            nav ul { display: none; } /* Simplified mobile handling */
-            .contact-wrapper {
+            .layout-wrapper {
                 grid-template-columns: 1fr;
-                gap: 3rem;
-                padding: 1.5rem;
+                gap: 2rem;
+            }
+            aside {
+                position: relative;
+                width: 100%;
+                height: auto;
+                margin-bottom: 2rem;
+            }
+            main {
+                grid-column: 1;
+            }
+            .side-nav {
+                display: none; /* Hide anchor links on mobile to save vertical space */
             }
         }
     </style>
 </head>
-
 <body>
 
-<!-- NAVBAR -->
-<nav>
-    <div class="container">
-        <div class="logo">Pawan Bhattarai</div>
-        <ul>
-            <li><a href="#hero">Home</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#podcast">Podcast</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero" class="container">
-    <img src="images/hero.jpg" alt="Pawan Bhattarai" class="hero-img">
-    <h1>Hi, I'm <span style="color:#ff7e5f;">Pawan Bhattarai</span></h1>
-    <p>Web Developer • Entrepreneur • Podcaster</p>
-    <a href="#contact" class="btn">Get In Touch</a>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" class="container section-card">
-    <h2>Core Expertise</h2>
-    <ul class="skills-grid">
-        <li><i class="fa-solid fa-robot"></i> AI tools for content creation & optimization</li>
-        <li><i class="fa-solid fa-magnifying-glass"></i> SEO-friendly content strategy</li>
-        <li><i class="fa-solid fa-key"></i> Keyword-based writing & content planning</li>
-        <li><i class="fa-solid fa-microphone"></i> Podcasting & Broadcasting</li>
-        <li><i class="fa-solid fa-chalkboard-user"></i> CS & Programming Education</li>
-        <li><i class="fa-solid fa-lightbulb"></i> Entrepreneurship (Nepal Yatra Startup)</li>
-        <li><i class="fa-solid fa-star-and-crescent"></i> Astrology-based Web Frameworks</li>
-        <li><i class="fa-solid fa-code"></i> Web Development (HTML, CSS, JS, Java)</li>
-    </ul>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="container section-card">
-    <h2>Featured Projects</h2>
-    <div class="projects-grid">
-
-        <div class="project-item">
-            <div class="project-img-wrapper">
-                <img src="images/nepal-yatra.png" alt="Nepal Yatra Platform">
-            </div>
-            <div class="project-content">
-                <h3>Nepal Yatra</h3>
-                <p>A smart travel recommendations engine designed to suggest nearby locations and coordinate budget-friendly local trips seamlessly.</p>
-                <a href="#" class="btn btn-secondary">Visit Project</a>
-            </div>
-        </div>
-
-        <div class="project-item">
-            <div class="project-img-wrapper">
-                <img src="images/astrology-system.png" alt="Astrology Web System">
-            </div>
-            <div class="project-content">
-                <h3>Astrology System</h3>
-                <p>An innovative custom web platform that computes future insights and visualizes geographic destinations derived entirely from star mappings.</p>
-                <a href="#" class="btn btn-secondary">View Demo</a>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- PODCAST -->
-<section id="podcast" class="container section-card">
-    <h2>Podcast – Pawan Perspective</h2>
-    <div class="projects-grid" style="justify-content: center; max-width: 500px; margin: 0 auto;">
-        <div class="project-item">
-            <div class="project-img-wrapper">
-                <img src="podcast-thumbnail.png" alt="Pawan Perspective Podcast">
-            </div>
-            <div class="project-content" style="text-align: center; align-items: center;">
-                <p>Engaging episodes where we break down local culture, complex societal layers, and modern updates regarding the youth mindset framework.</p>
-                <a href="https://youtube.com/@pawansperspective?si=LycFGDUUM0FHbx9u" target="_blank" class="btn">Watch Episodes</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="container section-card">
-    <h2>Let's Collaborate</h2>
-    <div class="contact-wrapper">
+    <div class="layout-wrapper">
         
-        <div class="contact-info-side">
-            <h3>Contact Details</h3>
-            <p>Have an idea or a project in mind? Reach out through any of these avenues or use the secure message form directly.</p>
-            <ul class="contact-info">
-                <li><a href="mailto:contact@pawan-bhattarai.com.np"><i class="fa-solid fa-envelope"></i> Email</a></li>
-                <li><a href="https://www.facebook.com/pawan.bhattarai.138477" target="_blank"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
-                <li><a href="https://www.linkedin.com/in/pawan-bhatarai-b47489292?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></li>
-                <li><a href="https://youtube.com/@pawansperspective?si=1z2XT_bLOopt1g9Y" target="_blank"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
-            </ul>
-        </div>
+        <!-- SIDEBAR INFO -->
+        <aside>
+            <div class="profile-card">
+                <img src="images/hero.jpg" alt="Pawan Bhattarai">
+                <h1>Pawan Bhattarai</h1>
+                <div class="title-sub">Web Developer & Podcaster</div>
+                <p>Building high-performance digital platforms and driving content frameworks centered around culture and tech logic.</p>
+                
+                <nav class="side-nav">
+                    <a href="#projects">// projects</a>
+                    <a href="#podcast">// podcast</a>
+                    <a href="#skills">// capabilities</a>
+                    <a href="#contact">// connection</a>
+                </nav>
+            </div>
 
-        <div>
-            <form action="https://formspree.io/f/mblpzoqv" method="POST">
-                <input type="text" name="name" placeholder="Your Name" required>
-                <input type="email" name="email" placeholder="Your Email" required>
-                <textarea name="message" placeholder="Tell me about your project..." rows="5" required></textarea>
-                <button type="submit" class="btn">Send Message</button>
-            </form>
-        </div>
+            <div class="social-links">
+                <a href="mailto:contact@pawan-bhattarai.com.np"><i class="fa-solid fa-envelope"></i> mail</a>
+                <a href="https://www.facebook.com/pawan.bhattarai.138477" target="_blank">facebook</a>
+                <a href="https://www.linkedin.com/in/pawan-bhatarai-b47489292" target="_blank">linkedin</a>
+                <a href="https://youtube.com/@pawansperspective" target="_blank">youtube</a>
+            </div>
+        </aside>
 
+        <!-- MAIN LAYOUT CONTENT -->
+        <main>
+            
+            <!-- PROJECTS -->
+            <section id="projects">
+                <h2>Selected Work</h2>
+                <div class="grid-stack">
+                    
+                    <a href="#" class="card-row">
+                        <div class="card-header-meta">
+                            <h3>Nepal Yatra</h3>
+                            <span class="meta-tag">nepal-yatra.com.np</span>
+                        </div>
+                        <p>A smart trip optimization engine calculating budget alignments and surfacing contextual regional locations.</p>
+                    </a>
+
+                    <a href="#" class="card-row">
+                        <div class="card-header-meta">
+                            <h3>Astrology System</h3>
+                            <span class="meta-tag">App Architecture</span>
+                        </div>
+                        <p>An intricate web logic system built to compute user insights based on celestial star positioning algorithms.</p>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- PODCAST -->
+            <section id="podcast">
+                <h2>Broadcast</h2>
+                <div class="grid-stack">
+                    <a href="https://youtube.com/@pawansperspective" target="_blank" class="card-row">
+                        <div class="card-header-meta">
+                            <h3>Pawan Perspective</h3>
+                            <span class="meta-tag">YouTube Series</span>
+                        </div>
+                        <p>A multimedia discussion platform unpacking modern societal conditions, regional systems, and youth mindsets.</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- SKILLS -->
+            <section id="skills">
+                <h2>Capabilities</h2>
+                <div class="skills-list">
+                    <div class="skill-badge">→ Web Infrastructure (HTML, CSS, JS, Java)</div>
+                    <div class="skill-badge">→ Engine Optimization & Keyword Mapping</div>
+                    <div class="skill-badge">→ Interactive Application Logic</div>
+                    <div class="skill-badge">→ Content Optimization Systems</div>
+                    <div class="skill-badge">→ Computer Science & Program Instruction</div>
+                </div>
+            </section>
+
+            <!-- CONTACT -->
+            <section id="contact">
+                <h2>Connection Terminal</h2>
+                <form action="https://formspree.io/f/mblpzoqv" method="POST">
+                    <input type="text" name="name" placeholder="Name" required>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                    <textarea name="message" placeholder="Message details..." rows="4" required></textarea>
+                    <button type="submit" class="submit-btn">Execute Transmission</button>
+                </form>
+            </section>
+
+        </main>
     </div>
-</section>
-
-<footer>
-    <div class="container">
-        <p>&copy; 2026 Pawan Bhattarai. All rights reserved.</p>
-    </div>
-</footer>
 
 </body>
 </html>
