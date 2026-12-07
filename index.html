@@ -2,783 +2,114 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pawan Bhattarai | Web Developer & Podcaster</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawan Bhattarai | Podcaster, Digital Marketing &amp; SEO</title>
+<meta name="description" content="Pawan Bhattarai hosts Pawan Perspective and works in digital marketing, SEO and content creation.">
+<link rel="canonical" href="https://www.pawan-bhattarai.com.np/">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Pawan Bhattarai",
-  "alternateName": "Founder of Nepal Yatra",
-  "url": "https://www.pawan-bhattarai.com.np",
-  "image": "https://www.pawan-bhattarai.com.np/images/hero.jpg",
-  "jobTitle": "Founder of Nepal Yatra",
-  "worksFor": { "@type": "Organization", "name": "Nepal Yatra" },
-  "nationality": "Nepali",
-  "sameAs": [
-    "https://www.facebook.com/pawan.bhattarai.138477",
-    "https://youtube.com/@pawansperspective",
-    "https://www.linkedin.com/in/pawan-bhatarai-b47489292"
-  ]
-}
+{"@context":"https://schema.org","@type":"Person","name":"Pawan Bhattarai","url":"https://www.pawan-bhattarai.com.np","sameAs":["https://www.facebook.com/pawan.bhattarai.138477","https://youtube.com/@pawansperspective","https://www.linkedin.com/in/pawan-bhatarai-b47489292"]}
 </script>
-
 <style>
-  :root{
-    --bg-deep:#080b14;
-    --bg-panel:#0e1424;
-    --panel-2:#121a30;
-    --border:rgba(244,246,251,0.09);
-    --border-hover:rgba(244,246,251,0.22);
-    --text-primary:#f4f6fb;
-    --text-secondary:#8993a9;
-    --sunrise-1:#ff8a5b;
-    --sunrise-2:#ff5f8f;
-    --glacier:#5eead4;
-    --font-display:'Fraunces', serif;
-    --font-body:'Manrope', -apple-system, sans-serif;
-    --font-mono:'JetBrains Mono', monospace;
-  }
-
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-
-  body{
-    background:var(--bg-deep);
-    color:var(--text-primary);
-    font-family:var(--font-body);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-
-  ::selection{ background:var(--sunrise-2); color:#0a0a0a; }
-
-  a{ color:inherit; }
-
-  /* ============ TOP NAV ============ */
-  .topnav{
-    position:fixed;
-    top:0; left:0; right:0;
-    z-index:100;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:1.5rem 2.5rem;
-    font-family:var(--font-mono);
-    font-size:0.8rem;
-    letter-spacing:0.02em;
-    backdrop-filter:blur(10px);
-    background:linear-gradient(to bottom, rgba(8,11,20,0.7), transparent);
-  }
-  .topnav .brand{
-    display:flex;
-    align-items:center;
-    gap:0.75rem;
-  }
-  .topnav .brand img{
-    width:32px; height:32px;
-    border-radius:50%;
-    object-fit:cover;
-    border:1px solid var(--border-hover);
-  }
-  .topnav .mark{
-    color:var(--text-primary);
-    text-decoration:none;
-    font-weight:500;
-  }
-  .topnav .mark span{ color:var(--sunrise-1); }
-  .topnav nav{ display:flex; gap:1.75rem; }
-  .topnav nav a{
-    color:var(--text-secondary);
-    text-decoration:none;
-    transition:color 0.25s;
-    position:relative;
-  }
-  .topnav nav a:hover{ color:var(--text-primary); }
-  @media (max-width:700px){ .topnav nav{ display:none; } }
-
-  /* ============ HERO — PARALLAX PEAKS ============ */
-  .hero{
-    position:relative;
-    height:100vh;
-    min-height:640px;
-    display:flex;
-    align-items:flex-end;
-    overflow:hidden;
-    perspective:1200px;
-  }
-
-  .sky{
-    position:absolute; inset:0;
-    background:
-      radial-gradient(ellipse 60% 45% at 50% 78%, rgba(255,138,91,0.35), transparent 70%),
-      linear-gradient(180deg, #060811 0%, #0c1120 35%, #1a1330 65%, #2a1526 100%);
-  }
-
-  .sun{
-    position:absolute;
-    left:50%; top:62%;
-    width:220px; height:220px;
-    margin-left:-110px; margin-top:-110px;
-    border-radius:50%;
-    background:radial-gradient(circle at 40% 35%, var(--sunrise-1), var(--sunrise-2) 60%, transparent 75%);
-    filter:blur(2px);
-    opacity:0.85;
-    will-change:transform;
-  }
-
-  .stars{
-    position:absolute; inset:0;
-    background-image:
-      radial-gradient(1.5px 1.5px at 20% 20%, #fff, transparent),
-      radial-gradient(1px 1px at 65% 15%, #fff, transparent),
-      radial-gradient(1px 1px at 80% 30%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 35% 10%, #fff, transparent),
-      radial-gradient(1px 1px at 50% 25%, #fff, transparent),
-      radial-gradient(1px 1px at 90% 12%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 10% 35%, #fff, transparent);
-    opacity:0.5;
-  }
-
-  .peak-layer{
-    position:absolute;
-    bottom:0; left:-5%;
-    width:110%;
-    will-change:transform;
-    transition:transform 0.15s ease-out;
-  }
-  .peak-layer svg{ width:100%; height:auto; display:block; }
-
-  .peak-far   { z-index:1; opacity:0.55; bottom:14%; }
-  .peak-mid   { z-index:2; opacity:0.75; bottom:6%; }
-  .peak-near  { z-index:3; opacity:1; bottom:0; }
-
-  .hero-content{
-    position:relative;
-    z-index:10;
-    width:100%;
-    padding:0 2.5rem 8rem;
-    max-width:1100px;
-    margin:0 auto;
-    display:grid;
-    grid-template-columns:1fr auto;
-    align-items:flex-end;
-    gap:2.5rem;
-  }
-  .hero-text{ min-width:0; }
-
-  .portrait{
-    position:relative;
-    width:200px;
-    height:240px;
-    border-radius:16px;
-    overflow:hidden;
-    border:1px solid rgba(244,246,251,0.15);
-    box-shadow:0 30px 60px -20px rgba(0,0,0,0.7);
-    opacity:0;
-    transform-style:preserve-3d;
-    animation:riseIn 1s 0.4s ease forwards;
-    transition:transform 0.2s ease-out;
-  }
-  .portrait img{
-    width:100%; height:100%;
-    object-fit:cover;
-    display:block;
-  }
-  .portrait::after{
-    content:'';
-    position:absolute; inset:0;
-    background:linear-gradient(180deg, transparent 55%, rgba(8,11,20,0.55));
-    pointer-events:none;
-  }
-  .portrait::before{
-    content:'';
-    position:absolute; inset:-1px;
-    border-radius:17px;
-    padding:1px;
-    background:linear-gradient(135deg, var(--sunrise-1), var(--glacier));
-    opacity:0.5;
-    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite:xor;
-    mask-composite:exclude;
-    pointer-events:none;
-    z-index:2;
-  }
-
-  @media (max-width:700px){
-    .hero-content{ grid-template-columns:1fr; }
-    .portrait{ width:140px; height:170px; order:-1; }
-  }
-
-  .eyebrow{
-    font-family:var(--font-mono);
-    font-size:0.8rem;
-    color:var(--glacier);
-    letter-spacing:0.08em;
-    display:flex;
-    align-items:center;
-    gap:0.6rem;
-    margin-bottom:1.25rem;
-    opacity:0;
-    animation:riseIn 0.9s 0.1s ease forwards;
-  }
-  .eyebrow::before{
-    content:'';
-    width:26px; height:1px;
-    background:var(--glacier);
-  }
-
-  .hero h1{
-    font-family:var(--font-display);
-    font-weight:500;
-    font-size:clamp(2.6rem, 7vw, 5.2rem);
-    line-height:1.02;
-    letter-spacing:-0.01em;
-    max-width:14ch;
-    opacity:0;
-    animation:riseIn 1s 0.25s ease forwards;
-  }
-  .hero h1 em{
-    font-style:italic;
-    font-weight:500;
-    background:linear-gradient(90deg, var(--sunrise-1), var(--sunrise-2));
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-  }
-
-  .hero-sub{
-    margin-top:1.5rem;
-    max-width:44ch;
-    color:var(--text-secondary);
-    font-size:1.05rem;
-    opacity:0;
-    animation:riseIn 1s 0.4s ease forwards;
-  }
-
-  .hero-actions{
-    margin-top:2.25rem;
-    display:flex;
-    gap:1rem;
-    flex-wrap:wrap;
-    opacity:0;
-    animation:riseIn 1s 0.55s ease forwards;
-  }
-
-  .btn{
-    font-family:var(--font-mono);
-    font-size:0.82rem;
-    padding:0.8rem 1.4rem;
-    border-radius:999px;
-    text-decoration:none;
-    display:inline-flex;
-    align-items:center;
-    gap:0.5rem;
-    transition:transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-  }
-  .btn-primary{
-    background:linear-gradient(90deg, var(--sunrise-1), var(--sunrise-2));
-    color:#0a0a0a;
-    font-weight:500;
-  }
-  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px -8px rgba(255,95,143,0.5); }
-  .btn-ghost{
-    border:1px solid var(--border);
-    color:var(--text-primary);
-  }
-  .btn-ghost:hover{ border-color:var(--border-hover); transform:translateY(-2px); }
-
-  @keyframes riseIn{
-    from{ opacity:0; transform:translateY(18px); }
-    to{ opacity:1; transform:translateY(0); }
-  }
-
-  .scroll-cue{
-    position:absolute;
-    bottom:2rem; left:50%;
-    transform:translateX(-50%);
-    z-index:10;
-    font-family:var(--font-mono);
-    font-size:0.7rem;
-    color:var(--text-secondary);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:0.5rem;
-    opacity:0;
-    animation:riseIn 1s 0.9s ease forwards;
-  }
-  .scroll-cue .line{
-    width:1px; height:32px;
-    background:linear-gradient(var(--glacier), transparent);
-    animation:pulseLine 2s ease-in-out infinite;
-  }
-  @keyframes pulseLine{ 0%,100%{ opacity:0.4; } 50%{ opacity:1; } }
-
-  /* ============ MAIN ============ */
-  main{
-    position:relative;
-    max-width:1100px;
-    margin:0 auto;
-    padding:0 2.5rem;
-    background:var(--bg-deep);
-  }
-
-  section{ padding:7rem 0; border-top:1px solid var(--border); }
-  section:first-of-type{ border-top:none; }
-
-  .section-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    gap:2rem;
-    margin-bottom:3rem;
-    flex-wrap:wrap;
-  }
-  .section-head .tag{
-    font-family:var(--font-mono);
-    font-size:0.75rem;
-    color:var(--glacier);
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    margin-bottom:0.75rem;
-    display:block;
-  }
-  .section-head h2{
-    font-family:var(--font-display);
-    font-weight:500;
-    font-size:clamp(1.8rem, 3.5vw, 2.6rem);
-    letter-spacing:-0.01em;
-  }
-  .section-head p{
-    color:var(--text-secondary);
-    max-width:34ch;
-    font-size:0.95rem;
-  }
-
-  .reveal{
-    opacity:0;
-    transform:translateY(28px);
-    transition:opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.is-visible{ opacity:1; transform:translateY(0); }
-
-  /* ============ TILT PROJECT CARDS ============ */
-  .cards{ display:grid; gap:1.25rem; }
-
-  .tilt-card{
-    position:relative;
-    background:linear-gradient(160deg, var(--bg-panel), var(--panel-2));
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:2rem;
-    text-decoration:none;
-    color:inherit;
-    display:block;
-    transform-style:preserve-3d;
-    transition:transform 0.15s ease-out, border-color 0.3s, box-shadow 0.3s;
-    overflow:hidden;
-  }
-  .tilt-card:hover{
-    border-color:var(--border-hover);
-    box-shadow:0 25px 50px -20px rgba(0,0,0,0.6);
-  }
-  .tilt-card .glare{
-    position:absolute; inset:0;
-    background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,0.08), transparent 45%);
-    opacity:0;
-    transition:opacity 0.3s;
-    pointer-events:none;
-  }
-  .tilt-card:hover .glare{ opacity:1; }
-
-  .card-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    margin-bottom:0.75rem;
-    transform:translateZ(30px);
-  }
-  .tilt-card h3{
-    font-family:var(--font-display);
-    font-size:1.3rem;
-    font-weight:500;
-  }
-  .tilt-card .meta{
-    font-family:var(--font-mono);
-    font-size:0.75rem;
-    color:var(--sunrise-1);
-  }
-  .tilt-card p{
-    color:var(--text-secondary);
-    font-size:0.92rem;
-    max-width:46ch;
-    transform:translateZ(20px);
-  }
-  .tilt-card .arrow{
-    position:absolute;
-    top:1.75rem; right:1.75rem;
-    font-size:0.9rem;
-    color:var(--text-secondary);
-    transform:translateZ(30px) rotate(0deg);
-    transition:transform 0.3s;
-  }
-  .tilt-card:hover .arrow{ transform:translateZ(30px) rotate(45deg); color:var(--glacier); }
-
-  /* ============ SKILLS ============ */
-  .skills-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
-    gap:1rem;
-  }
-  .skill-badge{
-    font-family:var(--font-mono);
-    font-size:0.85rem;
-    border:1px solid var(--border);
-    background:var(--bg-panel);
-    padding:1.1rem 1.25rem;
-    border-radius:10px;
-    display:flex;
-    align-items:center;
-    gap:0.75rem;
-    transition:transform 0.3s, border-color 0.3s, background 0.3s;
-  }
-  .skill-badge:hover{
-    transform:translateY(-4px) translateZ(10px);
-    border-color:var(--glacier);
-    background:var(--panel-2);
-  }
-  .skill-badge i{ color:var(--glacier); font-size:0.9rem; }
-
-  /* ============ CONTACT ============ */
-  .contact-wrap{
-    display:grid;
-    grid-template-columns:1fr 1.1fr;
-    gap:3rem;
-    align-items:start;
-  }
-  @media (max-width:800px){ .contact-wrap{ grid-template-columns:1fr; } }
-
-  .contact-info p{ color:var(--text-secondary); font-size:0.95rem; margin-bottom:2rem; max-width:36ch; }
-  .contact-links{ display:flex; flex-direction:column; gap:0.9rem; }
-  .contact-links a{
-    text-decoration:none;
-    font-family:var(--font-mono);
-    font-size:0.9rem;
-    display:flex;
-    align-items:center;
-    gap:0.75rem;
-    color:var(--text-primary);
-    width:fit-content;
-    padding-bottom:2px;
-    border-bottom:1px solid transparent;
-    transition:border-color 0.25s, color 0.25s;
-  }
-  .contact-links a i{ color:var(--glacier); width:16px; }
-  .contact-links a:hover{ border-color:var(--glacier); color:var(--glacier); }
-
-  form{
-    display:flex;
-    flex-direction:column;
-    gap:1rem;
-    background:var(--bg-panel);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:2rem;
-  }
-  .field{ display:flex; flex-direction:column; gap:0.4rem; }
-  .field label{
-    font-family:var(--font-mono);
-    font-size:0.7rem;
-    color:var(--text-secondary);
-    text-transform:uppercase;
-    letter-spacing:0.05em;
-  }
-  input, textarea{
-    background:rgba(255,255,255,0.02);
-    border:1px solid var(--border);
-    border-radius:8px;
-    padding:0.85rem;
-    color:var(--text-primary);
-    font-family:var(--font-body);
-    font-size:0.92rem;
-    width:100%;
-    resize:vertical;
-    transition:border-color 0.25s, box-shadow 0.25s;
-  }
-  input:focus, textarea:focus{
-    outline:none;
-    border-color:var(--glacier);
-    box-shadow:0 0 0 3px rgba(94,234,212,0.12);
-  }
-
-  button.submit-btn{
-    background:linear-gradient(90deg, var(--sunrise-1), var(--sunrise-2));
-    color:#0a0a0a;
-    border:none;
-    padding:0.9rem 1.4rem;
-    font-family:var(--font-mono);
-    font-size:0.85rem;
-    font-weight:600;
-    border-radius:999px;
-    cursor:pointer;
-    align-self:flex-start;
-    transition:transform 0.25s, box-shadow 0.25s;
-  }
-  button.submit-btn:hover{ transform:translateY(-2px); box-shadow:0 10px 30px -8px rgba(255,95,143,0.5); }
-
-  footer{
-    padding:2.5rem 0 3rem;
-    text-align:center;
-    font-family:var(--font-mono);
-    font-size:0.75rem;
-    color:var(--text-secondary);
-    border-top:1px solid var(--border);
-  }
-  footer span{ color:var(--sunrise-1); }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
-  }
+:root{--bg:#1b1036;--panel:#2a1b4f;--text:#fff8ef;--soft:#cdc1e8;--coral:#ff6b5e;--lime:#d7f75b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--text);font:400 1.08rem/1.65 'DM Sans',sans-serif}
+h1,h2,h3{font-family:Syne,sans-serif;line-height:1.1}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:1rem 6vw;background:rgba(27,16,54,.88);backdrop-filter:blur(10px)}
+header nav{display:flex;gap:1.5rem}
+header a:hover{color:var(--lime)}
+.wrap{max-width:1050px;margin:auto;padding:5rem 6vw}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+h1{font-size:clamp(2.4rem,8vw,6rem);font-weight:800;animation:up .9s both}
+.hero p{max-width:44ch;color:var(--soft);margin-top:1.2rem;animation:up .9s .15s both}
+.wave{display:flex;align-items:center;justify-content:center;gap:5px;height:110px;width:100%;margin:2rem 0}
+.wave i{flex:0 1 8px;height:100%;border-radius:9px;background:var(--coral);transform:scaleY(.15);animation:beat 1.4s ease-in-out infinite}
+.wave i:nth-child(3n){background:var(--lime)}
+.btn{display:inline-block;margin:.4rem;padding:.8rem 1.6rem;border:2px solid var(--lime);border-radius:99px;background:none;color:var(--text);font:600 1rem 'DM Sans',sans-serif;cursor:pointer;transition:.25s}
+.btn.fill,.btn:hover{background:var(--lime);color:var(--bg)}
+h2{font-size:clamp(1.8rem,5vw,3rem);margin-bottom:2rem}
+.show{background:var(--coral);color:#1b1036;border-radius:32px;padding:clamp(2rem,6vw,4rem);display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
+.show h2{margin-bottom:.8rem}
+.show p{max-width:42ch}
+.play{width:130px;height:130px;border-radius:50%;background:var(--bg);display:grid;place-items:center;animation:ring 2s infinite}
+.play::after{content:'';border-left:34px solid var(--lime);border-block:22px solid transparent;margin-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.card{background:var(--panel);border-radius:20px;padding:2rem;border:2px solid transparent;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--lime)}
+.card h3{color:var(--lime);margin-bottom:.6rem}
+.card p{color:var(--soft)}
+form{display:grid;gap:1rem;max-width:600px}
+label{display:grid;gap:.3rem}
+input,textarea{width:100%;padding:.9rem;border-radius:12px;border:2px solid #493474;background:var(--panel);color:var(--text);font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--lime)}
+form .btn{justify-self:start;margin:0}
+.links{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:2rem}
+footer{text-align:center;padding:2rem;color:var(--soft)}
+@keyframes up{from{opacity:0;transform:translateY(25px)}}
+@keyframes beat{50%{transform:scaleY(1)}}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(27,16,54,.5)}to{box-shadow:0 0 0 28px rgba(27,16,54,0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
-  <div class="topnav">
-    <div class="brand">
-      <img src="images/hero.jpg" alt="Pawan Bhattarai">
-      <a href="#" class="mark">pawan<span>.</span>bhattarai</a>
-    </div>
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#podcast">Podcast</a>
-      <a href="#skills">Capabilities</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="sky"></div>
-    <div class="stars"></div>
-    <div class="sun" data-depth="0.06"></div>
-
-    <div class="peak-layer peak-far" data-depth="0.02">
-      <svg viewBox="0 0 1200 300" preserveAspectRatio="none"><polygon points="0,300 0,180 120,90 260,170 380,60 520,150 650,40 800,160 950,80 1100,190 1200,120 1200,300" fill="#1c2340"/></svg>
-    </div>
-    <div class="peak-layer peak-mid" data-depth="0.045">
-      <svg viewBox="0 0 1200 300" preserveAspectRatio="none"><polygon points="0,300 0,220 150,120 300,200 460,90 600,180 760,70 920,190 1080,110 1200,210 1200,300" fill="#141a30"/></svg>
-    </div>
-    <div class="peak-layer peak-near" data-depth="0.08">
-      <svg viewBox="0 0 1200 300" preserveAspectRatio="none"><polygon points="0,300 0,250 100,150 250,230 400,120 550,220 680,140 820,240 980,130 1150,230 1200,190 1200,300" fill="#080b14"/></svg>
-    </div>
-
-    <div class="hero-content">
-      <div class="hero-text">
-        <div class="eyebrow">FOUNDER, NEPAL YATRA — KATHMANDU</div>
-        <h1>Building trails through <em>code</em> and <em>conversation</em>.</h1>
-        <p class="hero-sub">I'm Pawan Bhattarai — a web developer shaping travel and astrology platforms out of Nepal, and host of a podcast unpacking culture, systems, and youth mindsets.</p>
-        <div class="hero-actions">
-          <a href="#work" class="btn btn-primary">See the work <i class="fa-solid fa-arrow-right"></i></a>
-          <a href="#contact" class="btn btn-ghost">Get in touch</a>
-        </div>
-      </div>
-      <div class="portrait" id="portrait">
-        <img src="images/hero.jpg" alt="Pawan Bhattarai">
-      </div>
-    </div>
-
-    <div class="scroll-cue"><span>SCROLL</span><div class="line"></div></div>
+<header>
+  <a href="#top"><strong>Pawan Bhattarai</strong></a>
+  <nav><a href="#podcast">Podcast</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <section class="wrap hero" id="top">
+    <h1>Pawan Bhattarai</h1>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <p>Podcast host working in digital marketing, SEO and content creation, with coding as an added skill.</p>
+    <div style="margin-top:1.5rem"><a class="btn fill" href="#podcast">Watch my podcast</a><a class="btn" href="#contact">Work with me</a></div>
   </section>
 
-  <main>
+  <section class="wrap" id="podcast">
+    <a class="show" href="https://youtube.com/@pawansperspective" target="_blank" rel="noopener">
+      <div><h2>Pawan Perspective</h2><p>Conversations on modern society, regional systems and the changing mindset of Nepali youth. Watch on YouTube.</p></div>
+      <span class="play" aria-hidden="true"></span>
+    </a>
+  </section>
 
-    <!-- WORK -->
-    <section id="work">
-      <div class="section-head reveal">
-        <div>
-          <span class="tag">Selected Work</span>
-          <h2>Platforms I've built</h2>
-        </div>
-        <p>Two products, two very different logic systems — one maps landscapes, the other maps the stars.</p>
-      </div>
+  <section class="wrap" id="skills">
+    <h2>What I can do for you</h2>
+    <div class="grid">
+      <article class="card"><h3>Podcasting</h3><p>Hosting thoughtful conversations that give ideas and guests room to be heard.</p></article>
+      <article class="card"><h3>Digital marketing</h3><p>Helping your message reach the right audience online.</p></article>
+      <article class="card"><h3>SEO</h3><p>Keyword mapping and content optimization so people can find you in search.</p></article>
+      <article class="card"><h3>Content creation</h3><p>Turning ideas into content that is clear and worth sharing.</p></article>
+      <article class="card"><h3>Web development</h3><p>Building websites and interactive features.</p></article>
+      <article class="card"><h3>Teaching</h3><p>Computer science and programming instruction.</p></article>
+    </div>
+  </section>
 
-      <div class="cards">
-        <a href="#" class="tilt-card reveal">
-          <div class="glare"></div>
-          <div class="card-top">
-            <h3>Nepal Yatra</h3>
-            <span class="meta">nepal-yatra.com.np</span>
-          </div>
-          <p>A smart trip-planning engine that balances traveler budgets against real terrain, surfacing regional stops that actually fit the route.</p>
-          <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
-        </a>
-
-        <a href="#" class="tilt-card reveal">
-          <div class="glare"></div>
-          <div class="card-top">
-            <h3>Astrology System</h3>
-            <span class="meta">App Architecture</span>
-          </div>
-          <p>A web application that computes personal insight reports from celestial positioning algorithms, wrapped in a clean, readable interface.</p>
-          <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
-        </a>
-      </div>
-    </section>
-
-    <!-- PODCAST -->
-    <section id="podcast">
-      <div class="section-head reveal">
-        <div>
-          <span class="tag">Broadcast</span>
-          <h2>On the mic</h2>
-        </div>
-        <p>Long-form conversations recorded for a Nepali audience thinking hard about where things are headed.</p>
-      </div>
-
-      <div class="cards">
-        <a href="https://youtube.com/@pawansperspective" target="_blank" class="tilt-card reveal">
-          <div class="glare"></div>
-          <div class="card-top">
-            <h3>Pawan Perspective</h3>
-            <span class="meta">YouTube Series</span>
-          </div>
-          <p>A discussion platform unpacking modern societal conditions, regional systems, and the shifting mindset of Nepali youth.</p>
-          <i class="fa-brands fa-youtube arrow"></i>
-        </a>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="section-head reveal">
-        <div>
-          <span class="tag">Capabilities</span>
-          <h2>What I work with</h2>
-        </div>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-badge reveal"><i class="fa-solid fa-code"></i>Web Infrastructure — HTML, CSS, JS, Java</div>
-        <div class="skill-badge reveal"><i class="fa-solid fa-magnifying-glass-chart"></i>SEO & Keyword Mapping</div>
-        <div class="skill-badge reveal"><i class="fa-solid fa-diagram-project"></i>Interactive Application Logic</div>
-        <div class="skill-badge reveal"><i class="fa-solid fa-layer-group"></i>Content Optimization Systems</div>
-        <div class="skill-badge reveal"><i class="fa-solid fa-graduation-cap"></i>CS & Program Instruction</div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="contact-wrap">
-        <div class="contact-info reveal">
-          <span class="tag">Connection</span>
-          <h2 style="margin-bottom:1rem;">Let's talk</h2>
-          <p>Open to web projects, collaborations on Nepal Yatra, or a conversation for the podcast. Reach out directly or use the form.</p>
-          <div class="contact-links">
-            <a href="mailto:contact@pawan-bhattarai.com.np"><i class="fa-solid fa-envelope"></i>contact@pawan-bhattarai.com.np</a>
-            <a href="https://www.linkedin.com/in/pawan-bhatarai-b47489292" target="_blank"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
-            <a href="https://www.facebook.com/pawan.bhattarai.138477" target="_blank"><i class="fa-brands fa-facebook"></i>Facebook</a>
-            <a href="https://youtube.com/@pawansperspective" target="_blank"><i class="fa-brands fa-youtube"></i>YouTube</a>
-          </div>
-        </div>
-
-        <form action="https://formspree.io/f/mblpzoqv" method="POST" class="reveal">
-          <div class="field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" required>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="What are you building?" rows="4" required></textarea>
-          </div>
-          <button type="submit" class="submit-btn">Send message <i class="fa-solid fa-paper-plane"></i></button>
-        </form>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    Designed & built by <span>Pawan Bhattarai</span> — Kathmandu, Nepal
-  </footer>
-
+  <section class="wrap" id="contact">
+    <h2>Let’s talk</h2>
+    <form action="https://formspree.io/f/mblpzoqv" method="POST">
+      <label>Name<input name="name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Message<textarea name="message" rows="4" required></textarea></label>
+      <button class="btn fill" type="submit">Send message</button>
+    </form>
+    <div class="links">
+      <a href="mailto:contact@pawan-bhattarai.com.np">contact@pawan-bhattarai.com.np</a>
+      <a href="https://youtube.com/@pawansperspective" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.linkedin.com/in/pawan-bhatarai-b47489292" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.facebook.com/pawan.bhattarai.138477" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </section>
+</main>
+<footer>Pawan Bhattarai, Nepal</footer>
 <script>
-  // Parallax on mouse move for hero peaks + sun
-  const hero = document.getElementById('hero');
-  const depthEls = document.querySelectorAll('[data-depth]');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (!reduceMotion && hero) {
-    hero.addEventListener('mousemove', (e) => {
-      const rect = hero.getBoundingClientRect();
-      const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
-      const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
-      depthEls.forEach(el => {
-        const depth = parseFloat(el.dataset.depth);
-        const moveX = x * depth * 100;
-        const moveY = y * depth * 60;
-        el.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
-      });
-    });
-  }
-
-  // Tilt effect on hero portrait
-  const portrait = document.getElementById('portrait');
-  if (portrait && !reduceMotion) {
-    portrait.addEventListener('mousemove', (e) => {
-      const rect = portrait.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width;
-      const py = (e.clientY - rect.top) / rect.height;
-      const rotateX = (0.5 - py) * 14;
-      const rotateY = (px - 0.5) * 14;
-      portrait.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-    portrait.addEventListener('mouseleave', () => {
-      portrait.style.transform = 'perspective(700px) rotateX(0) rotateY(0)';
-    });
-  }
-
-  // Tilt effect on project cards
-  document.querySelectorAll('.tilt-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      if (reduceMotion) return;
-      const rect = card.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width;
-      const py = (e.clientY - rect.top) / rect.height;
-      const rotateX = (0.5 - py) * 10;
-      const rotateY = (px - 0.5) * 10;
-      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.015)`;
-      card.style.setProperty('--gx', `${px * 100}%`);
-      card.style.setProperty('--gy', `${py * 100}%`);
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale(1)';
-    });
-  });
-
-  // Scroll reveal
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+const wave = document.getElementById('wave');
+for (let i = 0; i < 40; i++) {
+  const bar = document.createElement('i');
+  bar.style.animationDelay = `${-Math.abs(Math.sin(i * .45)) * 1.4}s`;
+  wave.appendChild(bar);
+}
 </script>
-
 </body>
 </html>
